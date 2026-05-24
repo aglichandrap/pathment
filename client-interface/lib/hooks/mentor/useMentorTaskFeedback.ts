@@ -80,7 +80,9 @@ export function useMentorTaskFeedback(taskId: string): UseMentorTaskFeedbackRetu
         if (taskData.submissions && taskData.submissions.length > 0) {
           setSubmission(taskData.submissions[0]);
         }
-        if (taskData.pointsBase) {
+        if (taskData.roadmapTask?.pointsBase != null) {
+          setPointsAwarded(taskData.roadmapTask.pointsBase);
+        } else if (taskData.pointsBase) {
           setPointsAwarded(taskData.pointsBase);
         }
       } catch (err: unknown) {
